@@ -1,0 +1,6 @@
+id: alarm_with_missing_sensor_data
+description: Alarm event for which some sensor readings are known to be missing or faulty.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0002"
+  }

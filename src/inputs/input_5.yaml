@@ -1,0 +1,6 @@
+id: multiple_anomalies_before_alarm
+description: An alarm event preceded by multiple anomalies, requesting full anomaly context.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0005"
+  }

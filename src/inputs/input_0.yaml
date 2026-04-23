@@ -1,0 +1,6 @@
+id: simple_alarm_detection
+description: Basic alarm event with a single alarm_id for context aggregation.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0001"
+  }

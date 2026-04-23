@@ -1,0 +1,268 @@
+<!--
+This BPMN model describes the Managed Services Alarm Triage and Resolution process for a manufacturing context. When an alarm, anomaly, or abnormal pattern is detected in customer assets, the process is triggered. In the first lane ("Monitoring & AI") automated systems detect the alarm, aggregate context data from various sources, and run an AI‐supported reasoning task that proposes a classification, severity, root causes, and suggested actions. In the second lane ("Managed Services Operations"), a human operator reviews these AI recommendations and makes a decision. An exclusive gateway then directs one of three branches: if the AI proposal is approved, the operator executes the approved action plan; if modifications are required, the operator adjusts the plan; if the operator rejects the proposal or deems escalation necessary, the issue is escalated with customer notification. In each branch the process calls an external coordination step (in the third lane, "Customer & External Systems") for tasks such as ticket creation or call‐center notification. Finally, all branches converge into a final task that logs the resolution, communications, and decisions made. This model ensures human accountability while leveraging AI to reduce manual effort and speed resolution.
+-->
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" 
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" 
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" 
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI" 
+                  id="Definitions_ManagedServicesAlarmTriage" 
+                  targetNamespace="http://example.com/bpmn">
+  <bpmn:process id="Process_ManagedServicesAlarmTriageResolution" isExecutable="true">
+    <!-- Lanes -->
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_MonitoringAI" name="Monitoring &amp; AI">
+        <bpmn:flowNodeRef>StartEvent_AlarmDetection</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AggregateContext</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AISupportedReasoning</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Operations" name="Managed Services Operations">
+        <bpmn:flowNodeRef>Task_HumanReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ExecuteApprovedActions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ModifyActionPlan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EscalateIssue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ResolutionLogging</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_External" name="Customer &amp; External Systems">
+        <bpmn:flowNodeRef>Task_CoordinateExternal_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CoordinateExternal_Modified</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InitiateExternalComm</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    
+    <!-- Start Event and Automated Tasks -->
+    <bpmn:startEvent id="StartEvent_AlarmDetection" name="Alarm/Anomaly Detected">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    
+    <bpmn:task id="Task_AggregateContext" name="Aggregate Context Data">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:task id="Task_AISupportedReasoning" name="AI-Supported Reasoning &amp; Proposal">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Human Review -->
+    <bpmn:task id="Task_HumanReview" name="Human Review &amp; Decision">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Decision Outcome">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_Approved</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Modified</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Escalated</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    
+    <!-- Approved Branch -->
+    <bpmn:task id="Task_ExecuteApprovedActions" name="Execute Approved Actions">
+      <bpmn:incoming>Flow_Approved</bpmn:incoming>
+      <bpmn:outgoing>Flow_ApprovedToExternal</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:task id="Task_CoordinateExternal_Approved" name="Coordinate with External Systems (Approved)">
+      <bpmn:incoming>Flow_ApprovedToExternal</bpmn:incoming>
+      <bpmn:outgoing>Flow_ApprovedExternalToMerge</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Modified Branch -->
+    <bpmn:task id="Task_ModifyActionPlan" name="Modify Action Plan">
+      <bpmn:incoming>Flow_Modified</bpmn:incoming>
+      <bpmn:outgoing>Flow_ModifiedToExternal</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:task id="Task_CoordinateExternal_Modified" name="Coordinate with External Systems (Modified)">
+      <bpmn:incoming>Flow_ModifiedToExternal</bpmn:incoming>
+      <bpmn:outgoing>Flow_ModifiedExternalToMerge</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Escalated Branch -->
+    <bpmn:task id="Task_EscalateIssue" name="Escalate Issue / Notify Customer">
+      <bpmn:incoming>Flow_Escalated</bpmn:incoming>
+      <bpmn:outgoing>Flow_EscalatedToExternal</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:task id="Task_InitiateExternalComm" name="Initiate External Communication">
+      <bpmn:incoming>Flow_EscalatedToExternal</bpmn:incoming>
+      <bpmn:outgoing>Flow_EscalatedExternalToMerge</bpmn:outgoing>
+    </bpmn:task>
+    
+    <!-- Merge External Tasks -->
+    <bpmn:exclusiveGateway id="Gateway_Merge" name="Merge Responses">
+      <bpmn:incoming>Flow_ApprovedExternalToMerge</bpmn:incoming>
+      <bpmn:incoming>Flow_ModifiedExternalToMerge</bpmn:incoming>
+      <bpmn:incoming>Flow_EscalatedExternalToMerge</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToResolution</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    
+    <!-- Final Resolution -->
+    <bpmn:task id="Task_ResolutionLogging" name="Resolution, Communication &amp; Logging">
+      <bpmn:incoming>Flow_ToResolution</bpmn:incoming>
+      <bpmn:outgoing>Flow_End</bpmn:outgoing>
+    </bpmn:task>
+    
+    <bpmn:endEvent id="EndEvent_ProcessComplete" name="Process Complete">
+      <bpmn:incoming>Flow_End</bpmn:incoming>
+    </bpmn:endEvent>
+    
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_AlarmDetection" targetRef="Task_AggregateContext"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_AggregateContext" targetRef="Task_AISupportedReasoning"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_AISupportedReasoning" targetRef="Task_HumanReview"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_HumanReview" targetRef="Gateway_Decision"/>
+    
+    <bpmn:sequenceFlow id="Flow_Approved" sourceRef="Gateway_Decision" targetRef="Task_ExecuteApprovedActions">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{decision == 'approved'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    
+    <bpmn:sequenceFlow id="Flow_Modified" sourceRef="Gateway_Decision" targetRef="Task_ModifyActionPlan">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{decision == 'modified'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    
+    <bpmn:sequenceFlow id="Flow_Escalated" sourceRef="Gateway_Decision" targetRef="Task_EscalateIssue">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{decision == 'escalated'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    
+    <bpmn:sequenceFlow id="Flow_ApprovedToExternal" sourceRef="Task_ExecuteApprovedActions" targetRef="Task_CoordinateExternal_Approved"/>
+    <bpmn:sequenceFlow id="Flow_ApprovedExternalToMerge" sourceRef="Task_CoordinateExternal_Approved" targetRef="Gateway_Merge"/>
+    
+    <bpmn:sequenceFlow id="Flow_ModifiedToExternal" sourceRef="Task_ModifyActionPlan" targetRef="Task_CoordinateExternal_Modified"/>
+    <bpmn:sequenceFlow id="Flow_ModifiedExternalToMerge" sourceRef="Task_CoordinateExternal_Modified" targetRef="Gateway_Merge"/>
+    
+    <bpmn:sequenceFlow id="Flow_EscalatedToExternal" sourceRef="Task_EscalateIssue" targetRef="Task_InitiateExternalComm"/>
+    <bpmn:sequenceFlow id="Flow_EscalatedExternalToMerge" sourceRef="Task_InitiateExternalComm" targetRef="Gateway_Merge"/>
+    
+    <bpmn:sequenceFlow id="Flow_ToResolution" sourceRef="Gateway_Merge" targetRef="Task_ResolutionLogging"/>
+    <bpmn:sequenceFlow id="Flow_End" sourceRef="Task_ResolutionLogging" targetRef="EndEvent_ProcessComplete"/>
+  </bpmn:process>
+  
+  <!-- BPMN Diagram for visualization -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_ManagedServicesAlarmTriageResolution">
+      <!-- Lanes -->
+      <bpmndi:BPMNShape id="Lane_MonitoringAI_di" bpmnElement="Lane_MonitoringAI">
+        <dc:Bounds x="100" y="50" width="600" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Operations_di" bpmnElement="Lane_Operations">
+        <dc:Bounds x="100" y="200" width="600" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_External_di" bpmnElement="Lane_External">
+        <dc:Bounds x="100" y="350" width="600" height="100"/>
+      </bpmndi:BPMNShape>
+      <!-- Automated Tasks -->
+      <bpmndi:BPMNShape id="StartEvent_AlarmDetection_di" bpmnElement="StartEvent_AlarmDetection">
+        <dc:Bounds x="120" y="80" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AggregateContext_di" bpmnElement="Task_AggregateContext">
+        <dc:Bounds x="200" y="70" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AISupportedReasoning_di" bpmnElement="Task_AISupportedReasoning">
+        <dc:Bounds x="350" y="70" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <!-- Human Review -->
+      <bpmndi:BPMNShape id="Task_HumanReview_di" bpmnElement="Task_HumanReview">
+        <dc:Bounds x="500" y="220" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Decision_di" bpmnElement="Gateway_Decision">
+        <dc:Bounds x="680" y="240" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <!-- Branches in Operations -->
+      <bpmndi:BPMNShape id="Task_ExecuteApprovedActions_di" bpmnElement="Task_ExecuteApprovedActions">
+        <dc:Bounds x="760" y="220" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ModifyActionPlan_di" bpmnElement="Task_ModifyActionPlan">
+        <dc:Bounds x="760" y="320" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EscalateIssue_di" bpmnElement="Task_EscalateIssue">
+        <dc:Bounds x="760" y="420" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <!-- External Coordination Tasks -->
+      <bpmndi:BPMNShape id="Task_CoordinateExternal_Approved_di" bpmnElement="Task_CoordinateExternal_Approved">
+        <dc:Bounds x="900" y="220" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CoordinateExternal_Modified_di" bpmnElement="Task_CoordinateExternal_Modified">
+        <dc:Bounds x="900" y="320" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_InitiateExternalComm_di" bpmnElement="Task_InitiateExternalComm">
+        <dc:Bounds x="900" y="420" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <!-- Merge and Resolution -->
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge">
+        <dc:Bounds x="1050" y="320" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ResolutionLogging_di" bpmnElement="Task_ResolutionLogging">
+        <dc:Bounds x="1150" y="320" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ProcessComplete_di" bpmnElement="EndEvent_ProcessComplete">
+        <dc:Bounds x="1300" y="340" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <!-- BPMN Edges -->
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="156" y="98"/>
+        <di:waypoint x="200" y="110"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="300" y="110"/>
+        <di:waypoint x="350" y="110"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="470" y="110"/>
+        <di:waypoint x="500" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="620" y="260"/>
+        <di:waypoint x="680" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Approved_di" bpmnElement="Flow_Approved">
+        <di:waypoint x="680" y="265"/>
+        <di:waypoint x="760" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ApprovedToExternal_di" bpmnElement="Flow_ApprovedToExternal">
+        <di:waypoint x="860" y="260"/>
+        <di:waypoint x="900" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ApprovedExternalToMerge_di" bpmnElement="Flow_ApprovedExternalToMerge">
+        <di:waypoint x="1020" y="260"/>
+        <di:waypoint x="1050" y="345"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Modified_di" bpmnElement="Flow_Modified">
+        <di:waypoint x="680" y="265"/>
+        <di:waypoint x="760" y="360"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ModifiedToExternal_di" bpmnElement="Flow_ModifiedToExternal">
+        <di:waypoint x="860" y="360"/>
+        <di:waypoint x="900" y="360"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ModifiedExternalToMerge_di" bpmnElement="Flow_ModifiedExternalToMerge">
+        <di:waypoint x="1020" y="360"/>
+        <di:waypoint x="1050" y="345"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Escalated_di" bpmnElement="Flow_Escalated">
+        <di:waypoint x="680" y="265"/>
+        <di:waypoint x="760" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EscalatedToExternal_di" bpmnElement="Flow_EscalatedToExternal">
+        <di:waypoint x="860" y="460"/>
+        <di:waypoint x="900" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EscalatedExternalToMerge_di" bpmnElement="Flow_EscalatedExternalToMerge">
+        <di:waypoint x="1020" y="460"/>
+        <di:waypoint x="1050" y="345"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToResolution_di" bpmnElement="Flow_ToResolution">
+        <di:waypoint x="1100" y="345"/>
+        <di:waypoint x="1150" y="360"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_End_di" bpmnElement="Flow_End">
+        <di:waypoint x="1270" y="360"/>
+        <di:waypoint x="1300" y="358"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

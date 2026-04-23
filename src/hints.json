@@ -1,0 +1,30 @@
+{
+    "process": "Managed Services Alarm Triage and Resolution in Manufacturing",
+    "description": "Automated alarm detection, context gathering, AI-supported triage, operator review, action and escalation with logging.",
+    "prompts": [
+        {
+            "prompt": "Aggregate context for alarm_id ALARM-20240615-0001.",
+            "description": "Trigger basic context aggregation for a newly detected alarm event."
+        },
+        {
+            "prompt": "Get context for ALARM-20240615-0003 focusing on temperature and vibration only.",
+            "description": "Aggregate data for a specific alarm, limiting to key sensors requested by the user."
+        },
+        {
+            "prompt": "Aggregate context for ALARM-20240615-0002. Some sensor data may be missing.",
+            "description": "Test aggregator’s handling and error reporting for missing or faulty sensor readings."
+        },
+        {
+            "prompt": "Aggregate full anomaly context for ALARM-20240615-0005.",
+            "description": "Request aggregation including multiple anomalies before the main alarm event."
+        },
+        {
+            "prompt": "Aggregate data for ALARM-20240615-0007 within 15m before and 10m after the alarm.",
+            "description": "Simulate user requesting expanded context across a specified time window."
+        },
+        {
+            "prompt": "Aggregate context for ALARM-20240615-AMBIGUOUS and flag ambiguous alarm IDs.",
+            "description": "Check response to an ambiguous alarm identifier and handling of clarification needs."
+        }
+    ]
+}

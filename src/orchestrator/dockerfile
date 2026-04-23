@@ -1,0 +1,31 @@
+FROM mcr.microsoft.com/azurelinux/base/python:3.12
+
+WORKDIR /app
+
+# Install CA certificates
+RUN tdnf install -y ca-certificates && \
+    update-ca-trust enable && \
+    update-ca-trust extract && \
+    tdnf clean all
+
+# Set SSL_CERT_FILE for Python
+ENV SSL_CERT_FILE=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+
+# Install uv and dependencies
+COPY --from=ghcr.io/astral-sh/uv:0.7.8 /uv /uvx /bin/
+COPY ./pyproject.toml ./pyproject.toml
+RUN uv sync --prerelease=allow
+
+# Copy the rest of the files
+COPY . .
+ENV PYTHONUNBUFFERED=1
+
+# Expose the application port
+ENV DEFAULT_AD_PORT=8088
+ENV ENABLE_OTEL=true
+ENV ENABLE_SENSITIVE_DATA=true
+EXPOSE 8088
+WORKDIR /app
+
+# Run the orchestrator using the uv venv directly
+CMD [".venv/bin/python", "main.py"]

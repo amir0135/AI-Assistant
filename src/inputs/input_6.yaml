@@ -1,0 +1,6 @@
+id: high_frequency_alarm
+description: Alarm event for a machine that generated alarms multiple times in the past hour.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0006"
+  }

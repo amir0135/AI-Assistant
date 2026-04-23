@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: ai-assistant
+services:
+  tools:
+    project: src
+    host: containerapp
+    language: python
+    docker:
+      path: dockerfile
+      remoteBuild: true
+  orchestrator:
+    project: src/orchestrator
+    host: containerapp
+    language: python
+    docker:
+      path: dockerfile
+      remoteBuild: true
+  webchat:
+    project: src/webchat
+    host: containerapp
+    language: python
+    docker:
+      path: dockerfile
+      remoteBuild: true
+hooks:
+  postprovision:
+    shell: pwsh
+    run: |
+      if (!(Test-Path ".pip_installed")) {
+          pip install -r infra/scripts/requirements.txt
+          New-Item -ItemType File -Path ".pip_installed" -Force
+      }
+    interactive: false
+    continueOnError: false
+  postdeploy:
+    shell: pwsh
+    run: |
+      python infra/scripts/deploy_agents.py
+    interactive: false
+    continueOnError: false

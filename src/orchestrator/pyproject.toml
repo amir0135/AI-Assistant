@@ -1,0 +1,24 @@
+[project]
+name = "orchestrator"
+version = "0.1.0"
+description = "Orchestrator agent for coordinating process workflows"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "agent-framework-core>=1.0.0rc2,<=1.0.0rc3",
+    "agent-framework-azure-ai>=1.0.0rc2,<=1.0.0rc3",
+    "azure-ai-agentserver-agentframework>=1.0.0b17",
+    "pydantic-settings>=2.11.0",
+    "python-dotenv>=1.1.1",
+]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+# F401: unused import - needed for otel_compat patch imports
+# E402: module level import not at top - needed for otel_compat first
+ignore = ["F401", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"main.py" = ["F401", "E402"]

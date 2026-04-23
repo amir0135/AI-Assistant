@@ -1,0 +1,6 @@
+id: environment_specific_alarm
+description: Alarm event for equipment located in an outdoor environment, requiring environmental data inclusion.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0009"
+  }

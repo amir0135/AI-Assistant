@@ -1,0 +1,6 @@
+id: alarm_with_maintenance_activity
+description: Alarm event where there was recent configuration or maintenance activity.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0004"
+  }

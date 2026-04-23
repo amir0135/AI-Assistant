@@ -1,0 +1,6 @@
+id: alarm_with_data_errors
+description: Alarm where some source systems are unreachable, expecting aggregator to document errors.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0008"
+  }

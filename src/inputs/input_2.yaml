@@ -1,0 +1,7 @@
+id: alarm_with_user_context_filters
+description: Alarm event with a user request to focus on temperature and vibration sensors only.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0003",
+    "focus_sensors": ["temperature", "vibration"]
+  }

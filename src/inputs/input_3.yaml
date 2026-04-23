@@ -1,0 +1,6 @@
+id: ambiguous_alarm_id
+description: Alarm event where the provided alarm_id is ambiguous (potentially maps to more than one event).
+input: 
+  {
+    "alarm_id": "ALARM-20240615-AMBIGUOUS"
+  }

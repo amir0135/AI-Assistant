@@ -1,0 +1,10 @@
+id: alarm_event_with_time_window
+description: Alarm event and a user request to gather context from 15 minutes before to 10 minutes after the alarm occurrence.
+input: 
+  {
+    "alarm_id": "ALARM-20240615-0007",
+    "context_time_window": {
+      "before": "15m",
+      "after": "10m"
+    }
+  }

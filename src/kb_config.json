@@ -1,0 +1,126 @@
+{
+  "kb_name": "managed-services-alarm-triage-kb",
+  "kb_description": "Knowledge base supporting managed services alarm triage and resolution in manufacturing. Covers alarm classification, operational response SOPs, escalation protocols, compliance, and external communication standards.",
+  "retrieval_instructions": "Route queries based on agent function: AI reasoning and operator review agents retrieve alarm classification and response guidelines; operator and operations executor agents consult SOPs and escalation protocols; external coordinator queries communication policies; compliance or regulatory queries go to compliance guidelines. Each source is mapped to relevant agents by domain.",
+  "sources": [
+    {
+      "source_name": "alarm-classification-and-root-cause-reference",
+      "description": "Guidance and tables for alarm/anomaly classification, severity levels, common root causes, and action plans. Supports AI reasoning and operator review/decision.",
+      "agent_ids": [
+        "knowledge_agent"
+      ],
+      "documents": [
+        {
+          "filename": "alarm-severity-guidelines.md",
+          "title": "Alarm Severity Classification Guidelines",
+          "content": "# Alarm Severity Classification Guidelines\n\n## Overview\nThis document outlines criteria for assigning severity levels to alarms and anomalies in manufacturing environments. Use these guidelines to classify alarms during AI analysis and human review.\n\n## Severity Levels\n- **Critical**: Immediate risk to safety, asset, or production. Requires urgent intervention.\n- **High**: Severe operational impact, production at risk, quality or compliance event. Prompt action needed, but not emergency level.\n- **Medium**: Reduced performance or minor quality risks. Action necessary within scheduled maintenance or after risk assessment.\n- **Low**: Non-critical, informational, or predictive alerts. Monitor or address during routine processes.\n\n## Examples\n- **Critical**: Fire hazard detected, unauthorized access, hazardous material leak, full asset outage.\n- **High**: Repeated overheat, excessive vibration, failed critical component, production bottleneck.\n- **Medium**: Sensor drift, intermittent connectivity, degraded throughput.\n- **Low**: Routine maintenance due, parameter warning outside optimal range.\n\n## Decision Matrix\n| Alarm Type                | Threshold Example  | Severity     |\n|--------------------------|--------------------|--------------|\n| Temperature Overheat     | >90\u00b0C (critical),  | Critical     |\n|                          | 80\u201389\u00b0C (high)    | High         |\n|                          | 70\u201379\u00b0C (medium)  | Medium       |\n| Network Disruption       | >10 min outage     | Critical     |\n|                          | <10 min            | Medium       |\n| Unauthorized Access      | External badge scan| Critical     |\n| Component Failure        | Production stopped | Critical     |\n| Sensor Drift             | Readings >\u00b110%    | Medium/Low   |\n\nSee attached tables (Appendix A) for more detailed thresholds per asset type."
+        },
+        {
+          "filename": "common-root-causes.md",
+          "title": "Root Cause Reference Guide for Alarm Triaging",
+          "content": "# Root Cause Reference Guide for Alarm Triaging\n\n## Purpose\nProvides examples and categories of typical root causes for alarms/anomalies in manufacturing operations. Reference when analyzing context for classification or proposing action plans.\n\n## Primary Categories\n- Electrical failures: Overload, short circuit, poor grounding\n- Mechanical wear: Bearing failure, shaft misalignment, blockage\n- Environmental issues: Temperature/humidity excursions, dust, airflow restriction\n- Process faults: Out-of-spec material, programming error, unexpected input\n- Human error: Incorrect config, maintenance left incomplete\n- Network/IT issues: Data droppage, PLC loss, integration error\n\n## Diagnostic Tips\n- Correlate sensor data spikes with maintenance logs or operator inputs\n- Review prior alarms on same asset for recurring patterns\n- Use machine logs to validate timing of failures\n- When in doubt, recommend first-level inspection and escalation if root cause remains unclear\n\n## Quick Examples\n| Alarm        | Common Root Causes        |\n|-------------|--------------------------|\n| Vibration   | Bearing wear, imbalance   |\n| Overtemp    | Blocked cooling airflow   |\n| Network     | PLC out-of-sync           |\n| Pressure    | Supply blockage, valve    |\n| Safety      | Door open, barrier bypass |\n\nReference this list to ensure proposals and decisions consider realistic manufacturing diagnostics."
+        },
+        {
+          "filename": "recommended-actions-checklist.md",
+          "title": "Recommended Actions Checklist for Alarms & Anomalies",
+          "content": "# Recommended Actions Checklist for Alarms & Anomalies\n\n## Purpose\nProvides a checklist of actions for responding to typical manufacturing alarms, usable by both AI Reasoning systems and operators.\n\n## General Steps\n1. Validate alarm origin (check sensor, system logs)\n2. Assess severity using context and guidelines (see Alarm Severity doc)\n3. Identify root cause from diagnostics (see Root Cause doc)\n4. Specify corrective actions:\n   - Immediate shutdown (critical events)\n   - Maintenance dispatch\n   - Recalibration/inspection\n   - Escalation as necessary (see SOPs below)\n\n## Common Alarms & Actions\n- **Overheat**\n  - Reduce load\n  - Check cooling system\n  - Immediate inspection\n- **Vibration Excess**\n  - Inspect bearings\n  - Schedule maintenance\n  - Monitor asset for recurrence\n- **Pressure Drop**\n  - Inspect supply line for blockage\n  - Check valve settings\n- **Unauthorized Access**\n  - Notify security\n  - Lock out affected system\n\n## Documentation\nRecord actions taken, results, deviations from standard plan, and operator rationale for audit."
+        },
+        {
+          "filename": "alarm-triage-faq.md",
+          "title": "Alarm Triage Operator FAQ",
+          "content": "# Alarm Triage Operator FAQ\n\n## Q: How do I decide between \u201capproved\u201d, \u201cmodified\u201d, or \u201cescalated\u201d?\nA: Approve if the AI proposal addresses all critical issues and actions are clear. Modify if context suggests better or alternative action. Escalate when risk exceeds operator authority or info is incomplete/ambiguous.\n\n## Q: What documentation must I provide for each decision?\nA: Always provide a comment, even brief. If \u201cmodified\u201d, specify precise changes. If \u201cescalated\u201d, indicate why and any supporting evidence.\n\n## Q: What should I do if context data seems inconsistent or incomplete?\nA: Request more information from upstream agents. Document the gap in your decision log.\n\n## Q: Where do I find root cause examples?\nA: See \u201cRoot Cause Reference Guide for Alarm Triaging.\u201d\n\n## Q: What are the audit requirements?\nA: Log all decisions, rationale, and deviations from AI or standard plan. Ensure timestamps and operator name present.\n\n## Q: Who can I escalate to?\nA: Follow \u201cOperational Response SOPs & Escalation Protocols\u201d for the proper contacts and escalation chain."
+        }
+      ]
+    },
+    {
+      "source_name": "operational-response-sops-and-escalation-protocols",
+      "description": "Standard operating procedures for responding to alarms, modifying action plans, and escalation. Includes process flow, compliance, and operator audit requirements.",
+      "agent_ids": [
+        "knowledge_agent"
+      ],
+      "documents": [
+        {
+          "filename": "alarm-response-sop.md",
+          "title": "Standard Operating Procedure: Alarm Response and Resolution",
+          "content": "# Standard Operating Procedure: Alarm Response and Resolution\n\n## Scope\nStandardizes operator handling of manufacturing alarms, anomaly triage, action execution, and escalation.\n\n## Steps\n1. Receive alarm and context payload.\n2. Review AI proposal: classification, severity, root causes, recommended actions.\n3. Determine decision:\n   - Approve: Accept plan as-is; proceed to execution.\n   - Modify: Specify adjustments, update action plan, document rationale.\n   - Escalate: Transfer responsibility to designated higher authority.\n4. Document decision, modifications, and rationale in operator log.\n5. Initiate operational task handoff to operations executor.\n6. Ensure all communications with external parties are logged.\n7. Complete process with resolution logging.\n\n## Operator Authority\n- Approved routine actions: All operators (with documented rationale)\n- Modification: Operators may adjust non-critical actions; safety or regulatory modifications require supervisor review.\n- Escalation: Reserved for critical, ambiguous, or compliance-related alarms.\n\n## Audit & Compliance\n- Log timestamp, operator ID, all decisions, and action outcomes.\n- Cross-reference completed action with AI proposal and context.\n\n## References\n- See \u201cEscalation Protocols\u201d for chain-of-command and emergency contacts."
+        },
+        {
+          "filename": "escalation-protocols.md",
+          "title": "Escalation Protocols for Alarm Management",
+          "content": "# Escalation Protocols for Alarm Management\n\n## Purpose\nDefines procedures for escalating unresolved, critical, or compliance-related alarms/events.\n\n## Triggers for Escalation\n- Critical severity event (see Alarm Severity Guidelines)\n- Operator lacks authority or context is insufficient\n- Recurring alarm not resolved by prior action\n- Safety breach or regulatory concern\n\n## Steps\n1. Document full alarm details and actions attempted.\n2. Notify escalation contacts:\n   - Engineering lead (for technical issues)\n   - Supervisor (for safety or compliance)\n   - Customer success manager (for customer-related escalations)\n3. Prepare case file: asset ID, event history, operator rationale, supporting documents.\n4. Initiate communication protocol (see SOPs).\n5. Track escalation status, await guidance.\n\n## Audit\n- All escalations must be logged with outcome and initiating operator.\n\n## Escalation Contacts\n- Engineering Team: engineering_lead@example.com\n- Supervisor: supervisor@example.com\n- Customer Success: customersuccess@example.com\n\nRefer to updated contacts list for current escalation chain."
+        },
+        {
+          "filename": "operator-decision-audit-policy.md",
+          "title": "Operator Decision & Audit Policy",
+          "content": "# Operator Decision & Audit Policy\n\n## Policy Statement\nOperators must ensure decisions on AI proposals (approved, modified, escalated) are transparent, well-documented, and auditable for regulatory and quality management purposes.\n\n## Requirements\n- All decisions must be attributed: operator ID, timestamp, asset/location\n- Modifications must specify what changed and why, with supporting rationale\n- Escalations require statement of risk, urgency, and supporting context\n- Use structured JSON logging, adhere to required formats for downstream agents\n\n## Review Periods\n- Weekly spot checks for process adherence\n- Quarterly audits for regulatory compliance\n\n## Common Audit Failures\n- Missing rationale or action details\n- Unclear escalation triggers\n- Unattributed modifications\n\n## Enforcement\nOperators failing audit may be subject to retraining or process review.\n\nSee attached templates for proper logging format."
+        },
+        {
+          "filename": "resolution-logging-checklist.md",
+          "title": "Resolution Logging Checklist",
+          "content": "# Resolution Logging Checklist\n\n## Purpose\nEnsures all final process logs are comprehensive and auditable after alarm triage and resolution.\n\n## Checklist Items\n- Alarm/event identifier and asset\n- AI proposal summary (classification, severity, actions, root causes)\n- Operator decision: approved, modified, escalated\n- Modifications or escalation rationale\n- Operational steps executed (including deviations)\n- External communications (ticket/notification summary)\n- Final outcome and next steps\n- Any lesson learned or process improvement notes\n\n## Best Practices\n- Emphasize clarity and completeness\n- Include timestamps and responsible parties\n- Review log for missing info before closing process\n\nSee ResolutionLogger SOPs for auditing process logs."
+        }
+      ]
+    },
+    {
+      "source_name": "external-communication-and-ticketing-standards",
+      "description": "Procedures and formatting standards for communicating and coordinating with customers, external systems, and ticketing platforms.",
+      "agent_ids": [
+        "knowledge_agent"
+      ],
+      "documents": [
+        {
+          "filename": "external-communication-sop.md",
+          "title": "External Communication SOP for Alarm Resolution",
+          "content": "# External Communication SOP for Alarm Resolution\n\n## Purpose\nStandardizes outbound communications with customers or external systems following internal alarm triage and resolution steps.\n\n## Branch Handling\n- Approved: Create ticket, notify call-center, provide summary of completed actions and asset status, assign SLAs.\n- Modified: Update ticket or notification with revised action plan, indicate reasons for delay or change, notify customer or external team.\n- Escalated: Immediate incident notification, prepare for conference call or urgent response, document all communications.\n\n## Formatting Guidelines\n- Tickets must include:\n  - Asset identifier, alarm type, severity, analysis summary\n  - Actions taken, recommended next steps\n  - Operator contact info\n- Notifications must clearly state cause, urgency, and customer impact\n- Log communication timestamp, channel, and recipient\n\n## Error Handling\n- If information is incomplete, request clarification before sending\n- Record any corrections or follow-up notifications\n\n## SLA Management\n- Standard SLA: 4 hours for critical alarms, 24 hours for high/medium, 72 hours for low\n\nSee \u201cTicketing Formats & Templates\u201d for practical examples."
+        },
+        {
+          "filename": "ticketing-formats-and-templates.md",
+          "title": "Ticketing Formats & Templates",
+          "content": "# Ticketing Formats & Templates\n\n## Purpose\nExample templates and formatting standards for ticket creation and update in manufacturing managed services alarm resolution.\n\n## Ticket Creation (Approved)\n\nTicket ID: Auto-generated\nAsset: LINE-02/COMP-008\nAlarm: High-pressure anomaly\nSeverity: High\nRoot Cause: Suspected valve blockage\nActions: Replacement scheduled, asset isolated\nOperator: John Smith, jsmith@example.com\nTimestamp: 2024-06-15T10:25:13Z\nSLA: 4 hours\nNotes: Call-center notified; customer informed via email\n\n\n## Ticket Update (Modified)\n\nAsset: LINE-05/ROBOT-02\nUpdate Reason: Operator changed replacement to inspection\nActions: Manual inspection assigned to local technician\nNotes: Delay due to parts unavailability\nTimestamp: 2024-06-15T12:17:09Z\n\n\n## Incident Notification (Escalated)\n\nIncident: Alarm escalated for asset C9002\nSeverity: Critical\nAction: Immediate customer notification; engineering call initiated\nOperator: Maria Lopez\nTimestamp: 2024-06-15T13:40:38Z\n\nContacts: customer.operations@example.com, engineering_lead@example.com\n\n\nFollow these templates for uniform communication and audit traceability."
+        },
+        {
+          "filename": "customer-notification-policy.md",
+          "title": "Customer Notification Policy",
+          "content": "# Customer Notification Policy\n\n## Purpose\nDescribes requirements and guidelines for notifying customers during and after alarm triage events.\n\n## Notification Triggers\n- Approved: Asset triaged and resolved; routine notification\n- Modified: Delay, revised plan, or manual intervention\n- Escalated: Urgent incident, production risk, or compliance concern\n\n## Format\n- Summary of event (asset, alarm type, severity)\n- Actions taken or pending\n- Estimated resolution or next step\n- Contact details for follow-up\n\n## Record Keeping\n- Log notification timestamp and recipient(s)\n- Archive all sent notifications\n\n## Response Handling\n- If customer replies with clarifications or requests, update external systems and process log\n- Document any customer-driven modifications or escalations\n\nReference internal SLAs in communications for expectation management."
+        },
+        {
+          "filename": "external-coordination-faq.md",
+          "title": "External Coordination FAQ",
+          "content": "# External Coordination FAQ\n\n## Q: How do I determine which external system to contact?\nA: Refer to the process branch (approved, modified, escalated). Use ticketing system for approved actions, update ticket or notify customer for modified, escalate to customer and engineering for escalated.\n\n## Q: What info must be included in a ticket?\nA: Asset ID, alarm/anomaly, severity, root cause, actions taken, operator contact, timestamp, SLA.\n\n## Q: How are errors and corrections handled?\nA: If tickets or notifications are incorrect, issue an update or correction immediately. Log full details for audit.\n\n## Q: Who receives escalated notifications?\nA: Customer operations lead and internal engineering lead as per escalation protocols.\n\n## Q: What about SLAs?\nA: Assign SLA per alarm severity (see SOPs); monitor for timely response and escalate as needed."
+        }
+      ]
+    },
+    {
+      "source_name": "compliance-and-regulatory-guidelines-for-managed-services",
+      "description": "Compliance and regulatory requirements for alarm management, operator actions, customer communication, escalation, and audit readiness.",
+      "agent_ids": [
+        "knowledge_agent"
+      ],
+      "documents": [
+        {
+          "filename": "process-compliance-checklist.md",
+          "title": "Managed Services Process Compliance Checklist",
+          "content": "# Managed Services Process Compliance Checklist\n\n## Purpose\nOutlines process checkpoints and compliance obligations during alarm triage, operator decision, action execution, and external communication in manufacturing.\n\n## Checklist\n- Alarm detection timestamp accurately recorded\n- Context aggregation traceability\n- AI proposal documented and explained\n- Operator decision logged with rationale\n- Audit trail for modifications/escalations\n- External communication records (tickets, notifications)\n- Compliance review for safety and regulatory alarms\n- Proper documentation for incident escalation\n- All process steps timestamped and attributed\n\n## Audit Frequency\n- Daily operational spot checks\n- Monthly compliance audit\n\n## Non-compliance Risks\n- Regulatory penalties\n- Customer SLA breach\n- Internal escalation requirement\n\nAlways follow procedures as described in SOPs and escalation protocols for compliance."
+        },
+        {
+          "filename": "regulatory-reference-guide.md",
+          "title": "Regulatory Reference Guide for Alarm Resolution",
+          "content": "# Regulatory Reference Guide for Alarm Resolution\n\n## Overview\nSummarizes key regulatory obligations for managed alarm triage in manufacturing environments, including safety, quality, and customer notification requirements.\n\n## Main Regulations\n- Industrial Safety (ISO 45001): Prompt reporting of hazardous events, operator training\n- Asset Management (ISO 55001): Traceable maintenance and resolution logs\n- Data Accuracy (ISO 9001): All sensor and alarm data must be validated; errors flagged and documented\n- Customer Notification (GDPR/CCPA): All notifications must be logged and privacy maintained\n\n## Escalation and Incident Reporting\n- Incidents with potential safety, environmental, or regulatory impact must be escalated and reported within designated timeframe (see Escalation Protocols)\n\n## Documentation\n- Maintain structured logs for every operator decision, action, and communication (format in SOPs)\n\nSee SOPs and audit policy for implementation."
+        },
+        {
+          "filename": "audit-readiness-guide.md",
+          "title": "Audit Readiness Guide",
+          "content": "# Audit Readiness Guide\n\n## Purpose\nEnsures all process agents are prepared for operational, compliance, and regulatory audits. Provides best practices for record keeping, log completeness, and cross-source traceability.\n\n## Key Practices\n- Structured JSON logs for every process stage\n- Link operator decisions to AI proposals and asset context\n- Document all external communications: ticket content, notifications\n- Record escalation triggers and outcomes\n- Cross-check process logs against compliance and regulatory checklist\n- Prepare sample log messages as per ResolutionLogger guidance\n\n## Audit Review\n- Logs must be available up to 2 years for regulatory audit\n- Remedies for missing data: Prompt operator or agent for clarification, update log immediately\n\n## Failure to comply\n- Immediate review by process owner\n- Retraining required; risk of regulatory fines\n\nSee attached checklist and process log templates."
+        }
+      ]
+    },
+    {
+      "source_name": "customer-uploads",
+      "description": "Customer-uploaded knowledge documents. These files are uploaded at runtime by customers via the /upload API and complement the curated managed-services knowledge base. Consult these for customer-specific context, site-specific procedures, custom runbooks, or any information provided directly by the customer.",
+      "agent_ids": [
+        "knowledge_agent"
+      ],
+      "documents": []
+    }
+  ]
+}
